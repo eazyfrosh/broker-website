@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0084ff;
+  --color-primary-foreground: #000000;
+  --color-secondary: #00d4ff;
+  --color-secondary-foreground: #000000;
+  --color-accent: #00ff88;
+  --color-accent-foreground: #000000;
+  --color-background: #030303;
+  --color-foreground: #fafafa;
+  --color-card: #0d0d0d;
+  --color-card-foreground: #fafafa;
+  --color-muted: #404040;
+  --color-muted-foreground: #b3b3b3;
+  --color-border: #262626;
+  --color-input: #1a1a1a;
+  --color-ring: #0084ff;
+  --color-destructive: #ff3333;
+  --color-destructive-foreground: #fafafa;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href] {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .gradient-primary {
+    @apply bg-gradient-to-r from-primary to-accent;
+  }
+
+  .gradient-dark {
+    @apply bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900;
+  }
+
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/20;
+  }
+}
